@@ -1,0 +1,64 @@
+[project]
+name = "autoflow-reports"
+version = "1.0.0"
+description = "Professional email automation system for processing attachments and generating reports"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "AutoFlow Team" }
+]
+keywords = ["automation", "email", "reports", "imap", "data-processing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Communications :: Email",
+]
+
+dependencies = [
+    "pandas>=2.2.0",
+    "openpyxl>=3.1.2",
+    "pdfplumber>=0.11.0",
+    "reportlab>=4.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.0.0",
+    "flake8>=7.0.0",
+]
+
+[project.scripts]
+autoflow = "app.main:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers"
+
+[tool.black]
+line-length = 100
+target-version = ['py312']
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["tests/*", "**/__pycache__/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
